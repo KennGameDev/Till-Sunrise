@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://6jbxjse8fdin"]
+
+[ext_resource type="Script" uid="uid://tcg8qghoj3u5" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://byo43w3s133aa" path="res://Sprites/character/player_placeholder.png" id="1_v0iea"]
+[ext_resource type="PackedScene" uid="uid://3yqt0a5qwdgx" path="res://Scenes/fireball.tscn" id="2_vgqql"]
+[ext_resource type="Texture2D" uid="uid://dulmgeowvmwdw" path="res://Sprites/character/wand.png" id="3_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://df56kry5xv2sw" path="res://Sprites/character/held_axe.png" id="3_x3wgy"]
+[ext_resource type="Texture2D" uid="uid://dq5388sv1uwmt" path="res://Sprites/character/held_pickaxe.png" id="4_x3wgy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v0iea"]
+size = Vector2(8, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvnsp"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6t5aa"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgqql"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkybt"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3wgy"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3smsa"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8erm5"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1ek2"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tx1dd"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f60y1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvnsp")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6t5aa")
+}],
+"loop": 1,
+"name": &"idle_side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vgqql")
+}],
+"loop": 1,
+"name": &"idle_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkybt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3wgy")
+}],
+"loop": 1,
+"name": &"walking_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3smsa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8erm5")
+}],
+"loop": 1,
+"name": &"walking_side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1ek2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tx1dd")
+}],
+"loop": 1,
+"name": &"walking_up",
+"speed": 5.0
+}]
+
+[node name="Player" type="CharacterBody2D" unique_id=345120220 groups=["player"]]
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_cvnsp")
+fireball_scene = ExtResource("2_vgqql")
+axe_held = ExtResource("3_x3wgy")
+pickaxe_held = ExtResource("4_x3wgy")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1006475957]
+zoom = Vector2(3, 3)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1827822658]
+light_mask = 6
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_v0iea")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2084576092]
+sprite_frames = SubResource("SpriteFrames_f60y1")
+animation = &"idle_down"
+
+[node name="HeldItem" type="Node2D" parent="." unique_id=1271187570]
+light_mask = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="HeldItem" unique_id=780350785]
+position = Vector2(8, 0)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_6t5aa")
+
+[node name="ToolItem" type="Node2D" parent="." unique_id=693965765]
+
+[node name="ToolSprite" type="Sprite2D" parent="ToolItem" unique_id=862871326]
+
+[node name="ShootTimer" type="Timer" parent="." unique_id=1567143075]
+wait_time = 2.0
+autostart = true

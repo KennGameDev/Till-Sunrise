@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dhprv5g7s3fkl"]
+
+[ext_resource type="Script" uid="uid://b5dhvauc2t5a5" path="res://Scripts/wall.gd" id="1_hn85u"]
+[ext_resource type="Texture2D" uid="uid://cfynajgm84kre" path="res://Sprites/terrain/gate.png" id="2_hn85u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yjehn"]
+size = Vector2(16, 16)
+
+[node name="Gate" type="StaticBody2D" unique_id=838418015]
+collision_layer = 4
+collision_mask = 11
+script = ExtResource("1_hn85u")
+max_health = 8
+let_player_pass = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1026860461]
+texture = ExtResource("2_hn85u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1705546333]
+shape = SubResource("RectangleShape2D_yjehn")

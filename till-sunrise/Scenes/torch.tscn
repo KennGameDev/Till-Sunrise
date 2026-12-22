@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cusxtuophy7fi"]
+
+[ext_resource type="Script" uid="uid://ddvfcmp7x7mf8" path="res://Scripts/torch.gd" id="1_h1t0l"]
+[ext_resource type="Texture2D" uid="uid://ml6mlddyg2iy" path="res://Sprites/terrain/torch_sheet.png" id="2_beu3c"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8jovo"]
+
+[node name="Torch" type="Node2D" unique_id=1995864198]
+script = ExtResource("1_h1t0l")
+sheet = ExtResource("2_beu3c")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=509297839]
+sprite_frames = SubResource("SpriteFrames_8jovo")

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dps760f42btcv"]
+
+[ext_resource type="Script" uid="uid://cmyx6dgd31tgk" path="res://Scripts/resource.gd" id="1_rsuno"]
+[ext_resource type="Texture2D" uid="uid://bqlvujhfyyr30" path="res://Sprites/character/tree.png" id="2_l7sa7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8jovo"]
+size = Vector2(8, 5)
+
+[node name="Tree" type="StaticBody2D" unique_id=697664656]
+script = ExtResource("1_rsuno")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=606636607]
+texture_filter = 1
+texture = ExtResource("2_l7sa7")
+offset = Vector2(0, -14)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1782240624]
+position = Vector2(0, -2.9999998)
+scale = Vector2(1, 0.625)
+shape = SubResource("RectangleShape2D_8jovo")

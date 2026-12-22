@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://4he35djxqy3e"]
+
+[ext_resource type="Script" uid="uid://cmyx6dgd31tgk" path="res://Scripts/resource.gd" id="1_5mkji"]
+[ext_resource type="Texture2D" uid="uid://byyai8jf8bm4" path="res://Sprites/character/rock.png" id="2_vd8au"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bjqgx"]
+size = Vector2(12, 7)
+
+[node name="Rock" type="StaticBody2D" unique_id=1878425654]
+script = ExtResource("1_5mkji")
+item_id = "stone"
+tool_needed = "pickaxe"
+hits_needed = 4
+drop_amount = 2
+group_name = "rock"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=759113546]
+texture = ExtResource("2_vd8au")
+offset = Vector2(0, -6)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=876418063]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_bjqgx")
